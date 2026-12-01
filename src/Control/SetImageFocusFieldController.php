@@ -3,17 +3,11 @@
 namespace Sunnysideup\SetFocusPointFromAnywhere\Control;
 
 use SilverStripe\Assets\Image;
-use SilverStripe\Assets\Storage\AssetContainer;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Core\Config\Config;
-use SilverStripe\Forms\FieldGroup;
-use SilverStripe\Forms\FormField;
-use SilverStripe\Forms\LiteralField;
-use SilverStripe\Forms\TextField;
 use SilverStripe\Versioned\Versioned;
-use Sunnysideup\PerfectCmsImages\Forms\PerfectCmsImagesUploadField;
 
 /**
  * FocusPointField class.
