@@ -2,21 +2,15 @@
 
 namespace Sunnysideup\SetFocusPointFromAnywhere\Form;
 
-use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
-use SilverStripe\Assets\Storage\AssetContainer;
 use SilverStripe\Control\Director;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\HTTPResponse;
 use SilverStripe\Core\Convert;
 use SilverStripe\Forms\FieldGroup;
-use SilverStripe\Forms\FieldList;
-use SilverStripe\Forms\FormField;
 use SilverStripe\Forms\LiteralField;
-use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\FieldType\DBHTMLText;
 use SilverStripe\Versioned\Versioned;
-use Sunnysideup\PerfectCmsImages\Forms\PerfectCmsImagesUploadField;
 use Sunnysideup\SetFocusPointFromAnywhere\Control\SetImageFocusFieldController;
 
 /**
@@ -57,11 +51,9 @@ class SetImageFocusField extends FieldGroup
     protected $schemaComponent = 'FieldGroup';
 
     protected ?bool $detailsAdded = false;
-    protected ?Image $image = null;
 
-    public function __construct(string $name, ?string $title = null, ?Image $image = null)
+    public function __construct(string $name, ?string $title = null, protected ?Image $image = null)
     {
-        $this->image = $image;
         if ($this->HasImage()) {
             $link = SetImageFocusFieldController::get_link_for_image($this->image);
             $focus = $this->image->dbObject('FocusPoint');
@@ -108,7 +100,7 @@ class SetImageFocusField extends FieldGroup
     public function getToolTip()
     {
         return _t(
-            __CLASS__ . '.FieldToolTip',
+            self::class . '.FieldToolTip',
             'Click on the subject of the image to ensure it is not lost during cropping'
         );
     }
@@ -176,7 +168,7 @@ class SetImageFocusField extends FieldGroup
 
     protected function HasImage()
     {
-        return $this->image && $this->image->exists() && $this->image instanceof Image;
+        return $this->image instanceof Image && $this->image->exists() && $this->image instanceof Image;
     }
 
     /**
